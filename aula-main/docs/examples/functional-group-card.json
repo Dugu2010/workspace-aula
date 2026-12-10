@@ -1,0 +1,16 @@
+{
+  "id": "identify-functional-group",
+  "kind": "basic",
+  "front": "Which functional group is marked at the end of this two-carbon chain?",
+  "back": "The hydroxyl group (–OH). An oxygen bonded to hydrogen at the end of this chain makes the compound an alcohol.",
+  "figure": {
+    "alt": "Two carbon atoms form a chain that ends in oxygen bonded to hydrogen.",
+    "drawing": {
+      "width": 280,
+      "height": 130,
+      "items": [{ "kind": "molecule", "smiles": "CCO", "x": 32, "y": 25, "w": 220, "h": 76 }]
+    },
+    "parts": [{ "id": "end", "name": "Hydroxyl group", "x": 0.80, "y": 0.62, "rect": [0.69, 0.43, 0.23, 0.36] }],
+    "target": "end"
+  }
+}

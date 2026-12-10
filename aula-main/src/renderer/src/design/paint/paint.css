@@ -1,0 +1,163 @@
+/* Dibujo a mano sobre el papel. Las líneas son vectores que se dibujan una vez (Ink.tsx: una máscara por trazo que la mano
+   recorre); los rellenos, máscaras quietas con grano de papel. En reposo nada pide fotogramas. */
+
+/* ── Tintas y pigmentos de Aula (un color cada uno; en la oscuridad, claros y cálidos, nunca un gris) ── */
+:root {
+  --ink: #2a2520;
+  --pigment-brick: #b4502f;
+  --pigment-sun: #e3a243;
+  --graphite: #77716a;
+}
+.dark {
+  --ink: #efe6dc;
+  --pigment-brick: #ee9f72;
+  --pigment-sun: #eeb760;
+  --graphite: #b3aca3;
+}
+
+/* ── Rellenos ── */
+.paint {
+  position: absolute;
+  pointer-events: none;
+  background: var(--paint);
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  opacity: 0;
+  transition: opacity 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.paint[data-ready] {
+  opacity: var(--paint-alpha, 1);
+}
+.paint[data-instant] {
+  transition: none;
+}
+
+/* Toques de pincel (paint/dabs.ts): un cuadradito de color cortado a mano. El recorte llena la caja (la receta deja un
+   margen para que quepa torcido), así que se agranda un pelo para que pese lo mismo que el cuadrado que sustituye. */
+.dab {
+  mask-image: var(--dab-1, none);
+  -webkit-mask-image: var(--dab-1, none);
+  mask-size: 112% 112%;
+  -webkit-mask-size: 112% 112%;
+  mask-position: center;
+  -webkit-mask-position: center;
+  mask-repeat: no-repeat;
+  -webkit-mask-repeat: no-repeat;
+}
+/* (o con la variante dicha a mano, cuando el toque no es hijo directo de la fila: `dab dab-2`) */
+.dab:nth-child(4n + 2), .dab.dab-2 { mask-image: var(--dab-2, none); -webkit-mask-image: var(--dab-2, none); }
+.dab:nth-child(4n + 3), .dab.dab-3 { mask-image: var(--dab-3, none); -webkit-mask-image: var(--dab-3, none); }
+.dab:nth-child(4n), .dab.dab-4 { mask-image: var(--dab-4, none); -webkit-mask-image: var(--dab-4, none); }
+
+/* ── Líneas ── */
+.ink {
+  display: block;
+  overflow: visible;
+  pointer-events: none;
+}
+.ink-box {
+  position: absolute;
+  display: block;
+  pointer-events: none;
+}
+.ink-box > .ink {
+  width: 100%;
+  height: 100%;
+}
+.ink-fixed {
+  position: absolute;
+}
+
+/* subrayado: bajo la línea base, un poco más largo que el texto */
+.brush-underline {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+}
+.brush-underline__stroke {
+  left: -0.08em;
+  right: -0.22em;
+  bottom: -0.17em;
+  height: 0.32em;
+  z-index: -1;
+}
+
+/* rodeado a mano */
+.ink-ring {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  isolation: isolate;
+}
+.ink-ring__line {
+  position: absolute;
+  inset: -4px;
+  width: calc(100% + 8px);
+  height: calc(100% + 8px);
+  z-index: -1;
+}
+
+/* losa dibujada tras un icono: primero la línea, luego el color (algo desplazado) */
+.drawn-tile {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  isolation: isolate;
+}
+.drawn-tile__fill {
+  inset: 0;
+  z-index: -1;
+  /* fuera de registro: el color no cae justo dentro de la línea */
+  translate: 1.5px 2px;
+  transition-delay: 0.3s;
+}
+.drawn-tile__line {
+  position: absolute;
+  inset: -5px;
+  width: calc(100% + 10px);
+  height: calc(100% + 10px);
+  z-index: 1;
+}
+
+/* borde dibujado (burbujas destacadas) */
+.drawn-border {
+  inset: -3px;
+  z-index: 1;
+}
+
+/* tachado a mano */
+.ink-strike {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+}
+.ink-strike__line {
+  left: -0.2em;
+  right: -0.3em;
+  top: 0.05em;
+  bottom: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paint {
+    transition: opacity 0.2s ease;
+  }
+}
+.reduce-motion .paint {
+  transition: opacity 0.2s ease;
+}
+
+/* ── El diente del papel ── */
+/* El fondo de cada pantalla no es un color liso de pantalla: lleva un grano muy fino y quieto, como papel de acuarela.
+   Textura PNG estática prehorneada desde el filtro feTurbulence original (192×192 sin costuras): la GPU la compone en
+   una sola textura sin evaluar filtros SVG en CPU por cada desplazamiento o transición (Mac, iPhone, iPad, Android). */
+.paper-grain {
+  background-image: url('./grain-light.png');
+  background-size: 192px 192px;
+}
+.dark .paper-grain {
+  background-image: url('./grain-dark.png');
+}

@@ -1,0 +1,213 @@
+/* Cambio de pantalla sin página vacía: la nueva entra encima (opacidad y un poco de subida) mientras la anterior se desvanece
+   debajo. Solo transform y opacity (compositor). `backwards`: al terminar no queda ningún estilo (ni capa de composición). */
+.screen-enter {
+  animation: screen-enter 160ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+.screen-leave {
+  animation: screen-leave 120ms cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+@keyframes screen-enter {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes screen-leave {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+/* Otra pestaña dentro de una pantalla (curso): entra al momento, sin esperar a que se vaya la anterior. */
+.tab-enter {
+  animation: screen-enter 200ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+/* El indicador de carga solo aparece si de verdad tarda (casi nunca: el código de las pantallas se precarga). */
+.screen-fallback {
+  animation: screen-fallback 200ms ease-out 260ms backwards;
+}
+@keyframes screen-fallback {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Movimiento reducido (ajuste de Aula o del sistema, ver ThemeProvider): el cambio es inmediato, sin fundidos. */
+.reduce-motion .screen-enter,
+.reduce-motion .tab-enter,
+.reduce-motion .screen-fallback {
+  animation: none;
+}
+.reduce-motion .screen-leave {
+  animation: none;
+}
+/* …y la que se va desaparece cuando la nueva ya está pintada (App.tsx pone data-entered), nunca antes: sin fotograma vacío */
+.reduce-motion [data-screens][data-entered] .screen-leave {
+  opacity: 0;
+}
+
+/* data-ambient (ambient.css/ambient.ts) NO toca estas animaciones: solo pausa bucles, y estas terminan solas. Quitarlas con
+   la ventana sin ver y volver a ponerlas al volver las arranca otra vez desde opacidad 0: toda la pantalla parpadeaba
+   (power.e2e.ts). La capa que se va se quita igual con su temporizador (LEAVE_MS en App.tsx). */
+
+/* ── El umbral y el cuaderno: atmósfera propia de Aula (papel, luz del arco, rotulador, margen de cuaderno) ── */
+.aula-topbar::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 -12px 0;
+  pointer-events: none;
+  z-index: -1;
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--paper) 92%, transparent), transparent);
+}
+.aula-place-mark {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 2px;
+  height: 2.5px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--text) 42%, var(--accent));
+  opacity: 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 80%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 80%, transparent);
+  transition: opacity 180ms ease;
+}
+.aula-place-mark.is-on {
+  opacity: 0.82;
+}
+
+/* Cabecera de Hoy: luz arquitectónica tibia entrando por el umbral (cero nubes, cero pájaros).
+   El lienzo del halo desborda a los lados y por debajo del filete, pero se extingue suavemente antes de tocar cualquier
+   borde —y antes del borde superior del contenedor con scroll— para que nunca aparezcan recortes rectangulares. */
+.aula-threshold::before {
+  content: '';
+  position: absolute;
+  inset: -4px -360px -160px -360px;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      440px 158px at calc(100% - 472px) max(162px, calc(100% - 252px)),
+      var(--arch-glow) 0%,
+      color-mix(in srgb, var(--arch-glow) 72%, transparent) 24%,
+      color-mix(in srgb, var(--arch-glow) 36%, transparent) 48%,
+      color-mix(in srgb, var(--arch-glow) 12%, transparent) 70%,
+      color-mix(in srgb, var(--arch-glow) 3%, transparent) 86%,
+      transparent 100%
+    ),
+    radial-gradient(
+      560px 142px at calc(100% - 680px) max(146px, calc(100% - 270px)),
+      var(--arch-glow-2) 0%,
+      color-mix(in srgb, var(--arch-glow-2) 68%, transparent) 26%,
+      color-mix(in srgb, var(--arch-glow-2) 30%, transparent) 52%,
+      color-mix(in srgb, var(--arch-glow-2) 8%, transparent) 76%,
+      transparent 100%
+    );
+}
+
+/* Subrayado de rotulador mate bajo encabezados de sección en Hoy */
+.aula-section-label {
+  position: relative;
+  width: fit-content;
+  padding-bottom: 5px;
+}
+.aula-section-label::after {
+  content: '';
+  position: absolute;
+  left: -2px;
+  right: -8px;
+  bottom: 0;
+  height: 7px;
+  background: var(--aula-hi, var(--hi-ochre));
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M1.5 5.6C14 3.2 38 2.4 62 2.6C78 2.7 92 3.4 98.6 4.6C99.6 5.4 98.8 6.6 97 6.9C84 7.6 70 7.4 56 8C38 8.8 18 9.2 3.4 8.6C0.8 8.2 0.2 6.6 1.5 5.6Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M1.5 5.6C14 3.2 38 2.4 62 2.6C78 2.7 92 3.4 98.6 4.6C99.6 5.4 98.8 6.6 97 6.9C84 7.6 70 7.4 56 8C38 8.8 18 9.2 3.4 8.6C0.8 8.2 0.2 6.6 1.5 5.6Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
+}
+
+/* El plan de hoy: hilo vertical de tinta entre pasos */
+.aula-plan-thread {
+  position: relative;
+  isolation: isolate;
+}
+.aula-plan-thread::before {
+  content: '';
+  position: absolute;
+  top: 26px;
+  bottom: 26px;
+  left: 29.5px;
+  width: 1px;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(to bottom, var(--line-strong), var(--line) 85%, transparent);
+}
+.aula-plan-dot {
+  position: relative;
+  z-index: 1;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--paper);
+  box-shadow: inset 0 0 0 1.5px var(--text3);
+}
+.aula-plan-dot.is-done {
+  background: var(--text3);
+  box-shadow: none;
+}
+.aula-plan-dot.is-now {
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-wash);
+}
+
+/* Estudio: línea vertical muy tenue de margen de cuaderno a la izquierda */
+.aula-notebook::before {
+  content: '';
+  position: absolute;
+  inset: 4.5rem auto 2rem 0.65rem;
+  width: 1px;
+  pointer-events: none;
+  background: linear-gradient(transparent, var(--margin-line) 10%, var(--margin-line) 90%, transparent);
+}
+
+/* Chat: luz cenital tibia muy suave arriba del hilo, sin corte duro en el borde superior */
+.aula-chat-paper {
+  background: radial-gradient(
+    480px 124px at 56% 132px,
+    var(--arch-glow) 0%,
+    color-mix(in srgb, var(--arch-glow) 68%, transparent) 26%,
+    color-mix(in srgb, var(--arch-glow) 30%, transparent) 52%,
+    color-mix(in srgb, var(--arch-glow) 8%, transparent) 76%,
+    transparent 100%
+  );
+}
+
+@container (max-width: 47.99rem) {
+  .aula-threshold::before {
+    inset: -4px -220px -140px -220px;
+    background: radial-gradient(
+      245px 118px at calc(100% - 250px) 122px,
+      var(--arch-glow) 0%,
+      color-mix(in srgb, var(--arch-glow) 70%, transparent) 26%,
+      color-mix(in srgb, var(--arch-glow) 32%, transparent) 52%,
+      color-mix(in srgb, var(--arch-glow) 10%, transparent) 76%,
+      transparent 100%
+    );
+  }
+}
+
+@media (max-width: 720px) {
+  .aula-notebook::before { display: none; }
+  .aula-chat-paper {
+    background: radial-gradient(
+      ellipse 62% 104px at 50% 112px,
+      var(--arch-glow) 0%,
+      color-mix(in srgb, var(--arch-glow) 68%, transparent) 26%,
+      color-mix(in srgb, var(--arch-glow) 30%, transparent) 52%,
+      color-mix(in srgb, var(--arch-glow) 8%, transparent) 76%,
+      transparent 100%
+    );
+  }
+}
+@media (forced-colors: active) {
+  .aula-notebook::before,
+  .aula-threshold::before,
+  .aula-plan-thread::before,
+  .aula-section-label::after {
+    display: none;
+  }
+}

@@ -1,0 +1,124 @@
+/* Dibujos a tinta y acuarela (InkArt.tsx). Los tonos, en claro y en oscuro: los de Aula (ladrillo y sol) más cuatro
+   apagados para acompañar; nunca vivos ni fríos, y en la noche, más hondos. */
+:root {
+  --wc-paper: #fffdf9;
+  --wc-brick: #bf5a36;
+  --wc-brick-soft: #d98f72;
+  --wc-ember: #d9762f;
+  --wc-sun: #e3a23a;
+  --wc-glow: #efbf6f;
+  --wc-sand: #dcc6a6;
+  --wc-sage: #a9b9a0;
+  --wc-slate: #9fb3bd;
+  --wc-rose: #dba892;
+  --wc-night: #56708a;
+  /* el cielo dentro del arco, a cada hora */
+  --wc-sky-dawn: #dba892;
+  --wc-sky-noon: #9fb3bd;
+  --wc-sky-dusk: #d98f72;
+  --wc-sky-night: #56708a;
+}
+.dark {
+  --wc-paper: #1f1d1a;
+  --wc-brick: #c9714c;
+  --wc-brick-soft: #8a4d38;
+  --wc-ember: #c4692e;
+  --wc-sun: #f0b062;
+  --wc-glow: #b9772e;
+  --wc-sand: #4a4033;
+  --wc-sage: #55655a;
+  --wc-slate: #4d6b78;
+  --wc-rose: #7a4e42;
+  --wc-night: #34485c;
+  /* en oscuro el color suma luz: un punto más claros para que el cielo se lea dentro del arco */
+  --wc-sky-dawn: #b07a66;
+  --wc-sky-noon: #6f909d;
+  --wc-sky-dusk: #b06a4e;
+  --wc-sky-night: #3d5670;
+}
+
+/* En la capa de componentes: el tamaño lo pone quien lo usa con una clase (las utilidades van en una capa posterior). */
+@layer components {
+  .ink-art {
+    display: block;
+    flex: none;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+  }
+}
+/* el color se funde con el papel, como el agua */
+.ink-art-color {
+  mix-blend-mode: multiply;
+  animation: ink-color 900ms 380ms cubic-bezier(0.16, 0.84, 0.3, 1) both;
+}
+.dark .ink-art-color { mix-blend-mode: screen; }
+.ink-art-line {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 2.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.86;
+}
+.ink-art-line .ink-art-solid { fill: var(--text); }
+.ink-art-line .ink-art-accent { stroke: var(--wc-brick); }
+/* la tinta se dibuja una vez, trazo a trazo, y se queda */
+.ink-art-line > * {
+  stroke-dasharray: 1;
+  animation: ink-draw 700ms cubic-bezier(0.3, 0.1, 0.2, 1) both;
+}
+@keyframes ink-draw {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes ink-color {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* El arco vivo (`ArchLight live`): cuatro láminas apiladas. Mientras el ratón está encima (`data-live`), cada una se
+   aparta a su profundidad siguiendo al puntero (`--ix`, `--iy`, de -1 a 1) y la luz del arco sube. Todo son transiciones
+   largas (cámara lenta), nunca un bucle: al irse el ratón, vuelve a su sitio igual de despacio. Solo `transform`, en el
+   compositor: los filtros no se repintan. */
+@layer components {
+  .ink-live {
+    position: relative;
+    flex: none;
+    --ix: 0;
+    --iy: 0;
+  }
+  .ink-live > .ink-live-layer {
+    position: absolute;
+    inset: 0;
+    transform-origin: 50% 84%; /* el suelo del arco */
+    transform: translate3d(calc(var(--ix) * var(--dx, 0px)), calc(var(--iy) * var(--dy, 0px) + var(--rise, 0px)), 0) scale(var(--grow, 1));
+    transition: transform 3200ms cubic-bezier(0.3, 0.02, 0.12, 1); /* arranca despacio y llega aún más despacio */
+    will-change: transform;
+  }
+}
+/* cada lámina es su propia capa, así que el fundido con el papel va en la lámina (no en el grupo de dentro) */
+.ink-live-tint { mix-blend-mode: multiply; }
+.dark .ink-live-tint { mix-blend-mode: screen; }
+/* la profundidad: la aguada, lejos, se va al revés que el puntero; la tinta, delante, lo sigue un poco */
+.ink-live-wash { --dx: -16px; --dy: -10px; }
+.ink-live-fill { --dx: -6px; --dy: -4px; }
+.ink-live-light { --dx: -10px; --dy: -6px; }
+.ink-live-ink { --dx: 5px; --dy: 3px; }
+.ink-live[data-live] > .ink-live-layer { --grow: 1.05; }
+.ink-live[data-live] > .ink-live-wash { --grow: 1.18; }
+/* la luz, aún más despacio: el sol del amanecer crece desde el suelo, el de la tarde se hunde, el del mediodía y la luna suben */
+.ink-live > .ink-live-light { transition-duration: 4600ms; }
+.ink-live[data-scene='dawn'][data-live] > .ink-live-light { --grow: 1.3; }
+.ink-live[data-scene='dusk'][data-live] > .ink-live-light { --grow: 0.76; }
+.ink-live[data-scene='noon'] > .ink-live-light { transform-origin: 51% 54%; }
+.ink-live[data-scene='noon'][data-live] > .ink-live-light { --grow: 1.16; --rise: -9px; }
+.ink-live[data-scene='night'] > .ink-live-light { transform-origin: 55% 50%; }
+.ink-live[data-scene='night'][data-live] > .ink-live-light { --grow: 1.1; --rise: -11px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ink-art-color, .ink-art-line > * { animation: none; }
+  .ink-live > .ink-live-layer { transition: none; transform: none; }
+}
+.reduce-motion .ink-live > .ink-live-layer { transition: none; transform: none; }

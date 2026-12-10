@@ -1,0 +1,153 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* ── DSir Academy editorial tokens ───────────────────────────────
+     Light = warm paper + deep navy ink (reference landing).
+     Dark  = deep near-black navy derived from ink, warm paper text,
+             coral accent. Dark is the DEFAULT experience. */
+  :root {
+    --surface: 255 253 248; /* clean paper white */
+    --surface-secondary: 247 244 237; /* warm paper #F7F4ED */
+    --surface-tertiary: 241 236 225; /* muted paper #F1ECE1 */
+    --ink: 11 23 41; /* deep navy #0B1729 */
+    --ink-secondary: 82 79 71; /* warm graphite */
+    --ink-tertiary: 122 116 104; /* warm stone */
+    --ink-inverse: 255 255 255;
+    --border: 227 220 205; /* #E3DCCD */
+    --border-light: 203 195 178; /* stronger outline #CBC3B2 */
+    --toast-bg: #FFFDF8;
+    --toast-color: #0B1729;
+  }
+
+  .dark {
+    --surface: 17 24 39;           /* #111827 card surface */
+    --surface-secondary: 11 15 23; /* #0B0F17 page background */
+    --surface-tertiary: 26 34 52;  /* #1A2234 elevated */
+    --ink: 249 250 251;            /* #F9FAFB primary text */
+    --ink-secondary: 156 163 175;  /* #9CA3AF secondary */
+    --ink-tertiary: 107 114 128;   /* #6B7280 muted */
+    --ink-inverse: 255 255 255;
+    --border: 31 41 55;            /* #1F2937 subtle outline */
+    --border-light: 55 65 81;      /* #374151 active outline */
+    --toast-bg: #111827;
+    --toast-color: #F9FAFB;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-feature-settings: "rlig" 1, "calt" 1;
+    background-color: rgb(var(--surface-secondary));
+    color: rgb(var(--ink));
+  }
+
+  /* Accessible, theme-aware focus indicator */
+  :focus-visible {
+    outline: 2px solid rgb(var(--coral-focus, 255 92 57));
+    outline-offset: 2px;
+  }
+
+  /* Select styling — theme aware */
+  select {
+    -webkit-appearance: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none'%3E%3Cpath d='M3 5l3 3 3-3' stroke='%235C5850' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    padding-right: 2.25rem;
+  }
+
+  .dark select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none'%3E%3Cpath d='M3 5l3 3 3-3' stroke='%238A8F99' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: #cbc3b2; border-radius: 9999px; }
+  .dark ::-webkit-scrollbar-thumb { background: #2a3343; }
+  ::-webkit-scrollbar-thumb:hover { background: #b3ab97; }
+  .dark ::-webkit-scrollbar-thumb:hover { background: #374151; }
+
+  /* Respect users who prefer reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* ── Editorial building blocks ─────────────────────────────────── */
+
+  /* Uppercase mono micro-label with a coral dash prefix.
+     Usage: <p class="eyebrow">No. 01 — Master the craft</p> */
+  .eyebrow {
+    @apply font-mono text-[11px] font-medium uppercase tracking-eyebrow text-coral-600 dark:text-coral-400;
+  }
+  .eyebrow::before {
+    content: "— ";
+    @apply text-coral-500 dark:text-coral-400;
+  }
+
+  /* Serif display heading */
+  .display {
+    @apply font-display font-semibold tracking-tight text-ink;
+  }
+
+  /* Inline coral-underline highlight for headline words */
+  .highlight-coral {
+    background-image: linear-gradient(
+      to top,
+      rgb(255 92 57 / 0.28) 0%,
+      rgb(255 92 57 / 0.28) 32%,
+      transparent 32%
+    );
+    @apply px-0.5;
+  }
+
+  /* Lesson content typography — calm, readable, WCAG AA in both themes */
+  .prose-lesson h1 { @apply font-display text-2xl font-bold text-ink dark:text-ink mt-12 mb-6 tracking-tight; }
+  .prose-lesson h2 { @apply font-display text-xl font-bold text-ink dark:text-ink mt-10 mb-4 tracking-tight; }
+  .prose-lesson h3 { @apply font-display text-lg font-semibold text-ink dark:text-ink mt-8 mb-3; }
+  .prose-lesson h4 { @apply text-base font-semibold text-ink dark:text-ink mt-6 mb-2; }
+  .prose-lesson p { @apply mb-4 leading-7 text-ink-secondary dark:text-ink-secondary; }
+  .prose-lesson ul, .prose-lesson ol { @apply mb-4 pl-6; }
+  .prose-lesson li { @apply mb-1 text-ink-secondary dark:text-ink-secondary list-disc; }
+  .prose-lesson ol li { @apply list-decimal; }
+  .prose-lesson code { @apply bg-surface-tertiary text-coral-700 dark:bg-night-500 dark:text-coral-400 px-1.5 py-0.5 rounded text-sm font-mono; }
+  .prose-lesson pre { @apply bg-night-700 dark:bg-night-800 p-5 rounded-xl overflow-x-auto mb-6 border border-border dark:border-white/10; }
+  .prose-lesson pre code { @apply bg-transparent text-inherit p-0 text-[13px] leading-relaxed; }
+  .prose-lesson blockquote { @apply border-l-2 border-coral-500 pl-4 py-1.5 mb-4 text-ink-secondary dark:text-ink-secondary italic bg-coral-50/60 dark:bg-coral-500/5 rounded-r-lg; }
+  .prose-lesson a { @apply text-coral-700 dark:text-coral-400 hover:underline font-medium; }
+  .prose-lesson strong { @apply font-semibold text-ink dark:text-ink; }
+  .prose-lesson hr { @apply my-8 border-border dark:border-white/10; }
+  .prose-lesson table { @apply w-full mb-4 border-collapse; }
+  .prose-lesson th { @apply text-left font-semibold p-3 border-b-2 border-border dark:border-white/10 bg-surface-tertiary; }
+  .prose-lesson td { @apply p-3 border-b border-border dark:border-white/5; }
+
+  .scrollbar-thin { scrollbar-width: thin; scrollbar-color: #cbc3b2 transparent; }
+  .dark .scrollbar-thin { scrollbar-color: #2a3343 transparent; }
+  .scrollbar-thin::-webkit-scrollbar { width: 5px; }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+}

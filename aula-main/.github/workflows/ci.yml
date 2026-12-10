@@ -1,0 +1,134 @@
+name: CI
+# Types, unit tests, build and end-to-end tests (real Electron, simulated AI) on every push to main and every pull request,
+# on Linux and Windows (x64 and arm64).
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 120
+    strategy:
+      # un sistema que falla no para los demás: se ve todo lo que falla de una vez
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-latest, ubuntu-24.04-arm, windows-11-arm]
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5.6.0
+        with:
+          go-version-file: native/tsnet/go.mod
+          cache-dependency-path: native/tsnet/go.sum
+      - run: npm ci
+      - name: Type check
+        run: npm run typecheck
+      - name: Unit tests
+        run: npm test
+      - name: Release metadata and publication tests
+        if: ${{ !cancelled() && runner.os == 'Linux' }}
+        run: node --test scripts/release-tests/*.test.mjs
+      - name: Secrets scan and dependency audit
+        if: ${{ !cancelled() && runner.os == 'Linux' }}
+        run: |
+          python3 scripts/check-secrets.py --tree
+          npm audit --audit-level=high
+      - name: Tailscale sidecar Go tests and native build
+        if: ${{ !cancelled() }}
+        shell: bash
+        run: |
+          if [ "${{ runner.os }}" = "Windows" ]; then
+            native/tsnet/build.sh test windows
+            for a in x64 arm64; do
+              test -s "native/tsnet/bin/win-$a/aula-tsnet.exe"
+            done
+          else
+            native/tsnet/build.sh test linux
+            for a in x64 arm64; do
+              test -x "native/tsnet/bin/linux-$a/aula-tsnet"
+            done
+          fi
+      - name: Build
+        id: build
+        if: ${{ !cancelled() }}
+        run: npm run build
+      # también si fallan las pruebas unitarias: así se ven todos los fallos de una vez
+      # Linux: como un escritorio, con gestor de ventanas (minimizar) y libnotify (avisos del sistema)
+      - name: Window manager and notifications (Linux)
+        if: ${{ !cancelled() && steps.build.outcome == 'success' && runner.os == 'Linux' }}
+        run: sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends openbox libnotify4
+      - name: End-to-end tests (real Electron, simulated AI)
+        if: ${{ !cancelled() && steps.build.outcome == 'success' && runner.os == 'Linux' }}
+        run: xvfb-run -a sh -c 'openbox & npx playwright test -c tests/e2e/playwright.config.ts'
+      - name: End-to-end tests (real Electron, simulated AI)
+        if: ${{ !cancelled() && steps.build.outcome == 'success' && runner.os == 'Windows' }}
+        run: npx playwright test -c tests/e2e/playwright.config.ts
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: failure()
+        with:
+          name: e2e-results-${{ matrix.os }}
+          path: test-results/
+          retention-days: 7
+
+  native:
+    # the Tailscale sidecar (Mac/Linux and the Android client) with its tests, and the Android app (debug key) built
+    # with the runner's Android SDK; the APK is kept for a week to try it in an emulator or on a phone. Then the release
+    # mode once more with a throwaway key (Aula's own key never comes here), only to catch its bugs
+    name: native (tsnet, android)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5.6.0
+        with:
+          go-version-file: native/tsnet/go.mod
+          cache-dependency-path: native/tsnet/go.sum
+      - name: Go tests and the Linux and Windows sidecars
+        run: |
+          native/tsnet/build.sh test linux
+          native/tsnet/build.sh windows
+          (cd native/tsnet && GOOS=windows GOARCH=amd64 go vet . && GOOS=windows GOARCH=arm64 go vet .)
+      - name: Android SDK pieces (build-tools 37, android-36)
+        run: |
+          SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          [ -x "$SDKM" ] || SDKM="$(ls -d "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager | tail -1)"
+          yes | "$SDKM" --licenses >/dev/null || true
+          "$SDKM" --install "build-tools;37.0.0" "platforms;android-36" >/dev/null
+      - name: Build the Android app (debug key)
+        run: native/android/build.sh --debug
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: aula-android-debug
+          path: native/android/build/Aula-*-android-debug.apk
+          retention-days: 7
+      # el modo de publicación (el de scripts/release-local.sh) con una clave de usar y tirar: así los fallos que solo
+      # tiene ese modo (bash, apksigner, la contraseña en su archivo) se ven aquí. La contraseña nunca va al registro y
+      # el APK no se guarda
+      - name: Build the Android app (release mode, throwaway key)
+        run: |
+          KEYS="$RUNNER_TEMP/android-throwaway"
+          mkdir -m 700 "$KEYS"
+          (umask 077 && openssl rand -hex 32 > "$KEYS/throwaway.pass")
+          "$JAVA_HOME/bin/keytool" -genkeypair -keystore "$KEYS/throwaway.keystore" -storetype PKCS12 -alias aula \
+            -keyalg EC -groupname secp256r1 -validity 2 -dname "CN=Aula CI throwaway" \
+            -storepass:file "$KEYS/throwaway.pass" -keypass:file "$KEYS/throwaway.pass" >/dev/null
+          AULA_ANDROID_KEYSTORE="$KEYS/throwaway.keystore" native/android/build.sh
+          rm -rf "$KEYS" native/android/build/Aula-*-android.apk

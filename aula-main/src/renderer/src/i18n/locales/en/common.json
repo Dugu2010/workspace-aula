@@ -1,0 +1,138 @@
+{
+  "app": {
+    "name": "Aula",
+    "tagline": "Your study companion"
+  },
+  "nav": {
+    "home": "Today",
+    "calendar": "Calendar",
+    "chat": "Aula",
+    "tools": "Tools",
+    "documents": "Documents",
+    "inbox": "Inbox",
+    "stats": "Statistics",
+    "settings": "Settings",
+    "courses": "Your courses",
+    "coursesShort": "Courses",
+    "moreMenu": "More sections",
+    "newCourse": "New course",
+    "collapse": "Collapse sidebar",
+    "expand": "Expand sidebar",
+    "back": "Back",
+    "forward": "Forward",
+    "noCourses": "No courses yet",
+    "examToday": "Exam today",
+    "examTomorrow": "Exam tomorrow",
+    "examInDays_one": "Exam in {{count}} day",
+    "examInDays_other": "Exam in {{count}} days",
+    "sampleCourse": "Example course"
+  },
+  "search": {
+    "placeholder": "Search Aula",
+    "hint": "Courses, lessons, tools, actions",
+    "empty": "Nothing here. Try other words."
+  },
+  "actions": {
+    "cancel": "Cancel",
+    "save": "Save",
+    "done": "Done",
+    "close": "Close",
+    "delete": "Delete",
+    "edit": "Edit",
+    "retry": "Retry",
+    "continue": "Continue",
+    "start": "Start",
+    "open": "Open",
+    "more": "More",
+    "back": "Back",
+    "next": "Next",
+    "skip": "Skip",
+    "copy": "Copy",
+    "copied": "Copied"
+  },
+  "time": {
+    "today": "Today",
+    "tomorrow": "Tomorrow",
+    "inDays_one": "in {{count}} day",
+    "inDays_other": "in {{count}} days",
+    "daysAgo_one": "{{count}} day ago",
+    "daysAgo_other": "{{count}} days ago"
+  },
+  "greeting": {
+    "morning": "Good morning",
+    "afternoon": "Good afternoon",
+    "evening": "Good evening",
+    "withName": "{{greeting}}, {{name}}"
+  },
+  "errors": {
+    "generic": "Something went wrong",
+    "retry": "Try again in a moment.",
+    "screen": "This screen couldn’t be shown. Your courses and progress are safe.",
+    "details": "Technical details",
+    "reloadApp": "Reload Aula",
+    "goHome": "Go to Today",
+    "reconnecting": "Reconnecting to Aula…"
+  },
+  "approval": {
+    "action": {
+      "click": "Aula wants to click “{{label}}”",
+      "navigate": "Aula wants to open “{{label}}”",
+      "download": "Aula wants to download “{{label}}”",
+      "submit": "Aula wants to send “{{label}}”"
+    },
+    "allow": "Allow",
+    "deny": "No",
+    "timeLeft": "Time to answer",
+    "autoDeny": "If you don’t answer, Aula won’t do it ({{seconds}} s)",
+    "more_one": "And {{count}} more request waiting",
+    "more_other": "And {{count}} more requests waiting"
+  },
+  "aiConsent": {
+    "title": "Before using the AI",
+    "lead": "To answer you, grade your answers and build your courses, Aula on your Mac sends data to a third-party AI:",
+    "leadWin": "To answer you, grade your answers and build your courses, Aula on your Windows PC sends data to a third-party AI:",
+    "leadLinux": "To answer you, grade your answers and build your courses, Aula on your Linux computer sends data to a third-party AI:",
+    "leadServer": "To answer you, grade your answers and build your courses, your Aula server sends data to a third-party AI:",
+    "usesAnswers": "what you type and add here, and what’s needed from your courses, your progress and what Aula remembers about you",
+    "usesRecordings": "the recordings you add, to transcribe them",
+    "policy": "Each service handles that data under its own privacy policy. Luum Labs receives nothing.",
+    "change": "You can pick another AI in Settings → Your AI or, on the Mac, a model that runs on the Mac itself.",
+    "changeWin": "You can pick another AI in Settings → Your AI or, on your Windows PC, a model that runs on the PC itself.",
+    "changeLinux": "You can pick another AI in Settings → Your AI or, on your Linux computer, a model that runs on that computer itself.",
+    "changeServer": "You can pick another AI in Settings → Your AI or a model that runs on the server itself.",
+    "privacy": "Privacy policy",
+    "accept": "Continue",
+    "cancel": "Cancel",
+    "declined": "Nothing was sent to the AI.",
+    "demo": "In this demo nothing is sent anywhere: the answers are already recorded. With your Mac, Aula sends what you type and what’s needed from your courses to the AI you choose there (for example Anthropic, OpenAI or Google), and asks you here first, like now."
+  },
+  "sample": {
+    "tag": "Example",
+    "hint": "It comes with Aula so you can see how it works. Delete it whenever you like."
+  },
+  "live": {
+    "title": "Aula’s browser",
+    "opening": "Opening…",
+    "reload": "Reload",
+    "close": "Close",
+    "yourTurn": "It’s your turn: the page is yours.",
+    "aulaTurn": "Aula is looking at what you have so far.",
+    "signInHint": "Sign in as usual. Aula doesn’t see or keep your password.",
+    "give": "Let Aula review it",
+    "take": "Take control",
+    "confirmSignIn": "I’ve signed in",
+    "signedIn": "Signed in to {{name}}",
+    "notSignedIn": "Aula can’t see the session yet. Finish signing in and press it again.",
+    "aulaLooking": "Aula is reviewing your page",
+    "aulaLookingHint": "It only reads: it doesn’t click, type or submit anything. It will tell you in the chat.",
+    "typeHere": "Type here",
+    "openHere": "Sign in here",
+    "gone": "That browser window has closed. Ask Aula to open it again.",
+    "offLimits": "This page doesn’t open here",
+    "offLimitsHint": "From a phone or tablet, Aula’s browser only opens your study platforms and their sign-in pages, and {{host}} isn’t one of them.",
+    "offLimitsMac": "You can open it on the computer Aula runs on. If it’s a step to sign in to your university, sign in there: Settings → Your platforms.",
+    "home": "Go to my platform",
+    "refused": "Aula didn’t open {{host}}: from here it only opens your platforms and their sign-in pages.",
+    "refusedMac": "Aula didn’t open {{host}}: it was last driven from a phone or tablet, which only open your platforms. Click the page to carry on from here."
+  }
+}

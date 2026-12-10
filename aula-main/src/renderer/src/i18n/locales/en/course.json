@@ -1,0 +1,313 @@
+{
+  "tabs": {
+    "overview": "Overview",
+    "learn": "Learn",
+    "review": "Review",
+    "exam": "Mock exam",
+    "materials": "Materials"
+  },
+  "studyNow": "Study now",
+  "refineMenu": "Ask Aula for changes…",
+  "examLine_one": "exam on {{date}}, in {{count}} day",
+  "examLine_other": "exam on {{date}}, in {{count}} days",
+  "examLineTomorrow": "exam tomorrow, {{date}}",
+  "examLineToday": "exam today at {{time}}",
+  "readiness": "Estimated grade",
+  "now": "Up next",
+  "nowDetail": "About {{minutes}} min, sorted by what raises your grade most",
+  "nowEmpty": "Nothing left for today in this course. Review a topic from the map if you like.",
+  "examCard": "The exam",
+  "date": "Date",
+  "duration": "Duration",
+  "points": "Points",
+  "aids": "Allowed",
+  "notes": "What the teacher said",
+  "map": "Course map",
+  "masteryUnseen": "Not seen yet",
+  "masteryOf": "Mastery {{pct}}",
+  "minutes_one": "{{count}} min",
+  "minutes_other": "{{count}} min",
+  "glossary": "Glossary",
+  "formulas": "Formula sheet",
+  "searchGlossary": "Search the glossary",
+  "noGlossary": "This course has no glossary yet.",
+  "noFormulas": "This course has no formula sheet yet.",
+  "notFound": "Course not found",
+  "notFoundBody": "It may have been deleted or moved.",
+  "noExam": "No exam date",
+  "daysUntil_one": "day until the exam",
+  "daysUntil_other": "days until the exam",
+  "export": "Export course",
+  "terms_one": "{{count}} term",
+  "terms_other": "{{count}} terms",
+  "edit": {
+    "title": "Edit course",
+    "name": "Name",
+    "subject": "Subject",
+    "code": "Code",
+    "color": "Color",
+    "icon": "Icon",
+    "selfPaced": "At my own pace, no exam",
+    "selfPacedHint": "Aula plans without a deadline.",
+    "examTitle": "Exam",
+    "examDate": "Exam date",
+    "defaultExam": "Exam",
+    "saved": "Course updated",
+    "failed": "Couldn’t save",
+    "categories": {
+      "general": "General",
+      "math": "Math",
+      "science": "Science",
+      "health": "Health",
+      "humanities": "Humanities",
+      "languages": "Languages",
+      "society": "Society",
+      "technology": "Technology",
+      "arts": "Arts"
+    }
+  },
+  "exportDialog": {
+    "title": "Export course",
+    "body": "Saved as an .aulapack file you can open on another computer or share.",
+    "progress": "Include my progress",
+    "progressHint": "Your results, flashcards, notes and highlights.",
+    "action": "Export…",
+    "done": "Course exported",
+    "failed": "Couldn’t export"
+  },
+  "deleteDialog": {
+    "title": "Delete “{{title}}”?",
+    "body": "The course, its materials and your progress in it will be deleted. This can’t be undone.",
+    "done": "“{{title}}” deleted",
+    "failed": "Couldn’t delete"
+  },
+  "history": {
+    "title": "Aula’s changes",
+    "body": "What Aula changed in this course (when creating it, when you asked for changes, or from the chat). You can undo any of them.",
+    "empty": "Aula hasn’t changed anything in this course yet.",
+    "undo": "Undo",
+    "undone": "Changes undone",
+    "wasUndone": "Undone",
+    "failed": "Couldn’t undo",
+    "more_one": "and {{count}} more change",
+    "more_other": "and {{count}} more changes",
+    "confirmTitle": "Undo these changes?",
+    "alsoUndo_one": "{{count}} later Aula change to the same files is undone too.",
+    "alsoUndo_other": "{{count}} later Aula changes to the same files are undone too.",
+    "conflicts_one": "{{count}} part you changed afterwards stays as it is.",
+    "conflicts_other": "{{count}} parts you changed afterwards stay as they are.",
+    "kinds": {
+      "chat": "Chat with Aula",
+      "tutor": "Tutor",
+      "pipeline": "Course creation",
+      "automation": "Automation",
+      "memory": "Memory",
+      "undo": "Undo",
+      "other": "Other"
+    }
+  },
+  "changes": {
+    "title": "Ask Aula for changes",
+    "body": "Tell it what to change or add. The team does it in the background and verifies every exercise.",
+    "undoHint": "You can undo it from “Aula’s changes”.",
+    "send": "Ask for changes",
+    "where": "Where?",
+    "wholeCourse": "The whole course",
+    "placeholder": "For example: add double-angle identity exercises, harder than the current ones…",
+    "materials": "Materials (optional)",
+    "materialsHint": "Notes, slides or an exam to take into account.",
+    "addFiles": "Add files",
+    "failed": "Couldn’t start",
+    "filesFailed": "Couldn’t read the files",
+    "chip": {
+      "harder": "Harder",
+      "simpler": "Simpler",
+      "example": "Worked example",
+      "cards": "More flashcards",
+      "mistake": "Fix a mistake",
+      "lesson": "New lesson"
+    },
+    "suggest": {
+      "harder": "Add harder, exam-level exercises.",
+      "simpler": "Explain in simpler words, one step slower.",
+      "example": "Add a step-by-step worked example.",
+      "cards": "Add more flashcards with the essentials.",
+      "mistake": "I found a mistake: ",
+      "lesson": "Add a lesson about "
+    }
+  },
+  "freshReadiness": "Your estimated grade appears as soon as you practice your first topic, and sharpens with every exercise.",
+  "selfPaced": "At your own pace: Aula plans without a deadline.",
+  "addExamDate": "Add exam date",
+  "failure": {
+    "status": {
+      "failed": "Creating this course failed",
+      "stopped": "Creation stopped before any topic was written",
+      "limit": "Creation stopped at a usage limit",
+      "building": "Aula is creating this course"
+    },
+    "title": {
+      "failed": "The course couldn’t be created",
+      "stopped": "The course has no topics yet",
+      "limit": "Stopped at a usage limit",
+      "building": "No topics yet",
+      "quota": "The AI ran out of credit"
+    },
+    "reason": {
+      "auth": "The AI that Aula uses isn’t signed in, so it couldn’t start writing. Sign in (Settings → Your AI shows you how) and try again.",
+      "network": "Aula couldn’t reach the AI: there was no internet connection or the service didn’t answer. Check your connection and try again.",
+      "notInstalled": "The AI tool Aula uses isn’t installed on this computer. Install it or pick another one in Settings → Your AI.",
+      "timeout": "The AI took too long to answer and stopped. Trying again usually works.",
+      "limit": "An AI usage limit was reached before the course was finished. Nothing is lost: try again when it renews.",
+      "noMaterial": "There was nothing to build the content from: add materials, write the topics or allow web search.",
+      "other": "Something went wrong while Aula was preparing the course, and no topic got written. You can try again with the same request.",
+      "stopped": "Creation was paused (you stopped it, or Aula was closed). Nothing is lost: Aula can pick up where it left off.",
+      "quota": "The AI ran out of credit or quota before writing any topic. Nothing is lost: top up or switch provider and try again."
+    },
+    "buildingBody": "Topics will show up here as soon as they’re written. You can follow the team’s work in the monitor.",
+    "building": {
+      "title": "Aula is still creating this course",
+      "body": "You can already study the topics that are ready. The rest, the glossary, the formula sheet and the mock exam will show up on their own.",
+      "progress": "{{pct}} created"
+    },
+    "detail": "Error details",
+    "retry": "Try again",
+    "retryFailed": "Couldn’t start again",
+    "openLog": "Open the creation log",
+    "watch": "See progress",
+    "delete": "Delete course",
+    "marker": {
+      "failed": "Couldn’t be created",
+      "stopped": "Creation stopped",
+      "limit": "Paused at a limit",
+      "building": "Being created…",
+      "buildingReady": "Being created · you can start",
+      "partial": "Creation paused"
+    },
+    "request": {
+      "title": "Trying again uses",
+      "body": "The same request: there is nothing to add again.",
+      "materials": "Materials",
+      "noMaterials": "None: the topic and, if allowed, the web",
+      "ai": "AI",
+      "stopped": "Where it stopped",
+      "stoppedAt": "{{stage}} · {{time}}"
+    },
+    "partial": {
+      "title": {
+        "paused": "Creation paused at {{pct}}",
+        "failed": "Creation stopped by an error at {{pct}}",
+        "limit": "Creation paused at a usage limit ({{pct}})",
+        "quota": "Creation paused: the AI ran out of credit ({{pct}})"
+      },
+      "body": "This course isn’t finished: some topics, the glossary, the formula sheet or the mock exam may be missing.",
+      "resume": "Resume",
+      "keep": "Keep what’s there",
+      "kept": "Done: the course stays as it is",
+      "quotaBody": "Top up or switch provider, then press Resume. Meanwhile, you can study what’s ready."
+    },
+    "studyReady": "Start with what’s ready ({{n}})",
+    "readyCount_one": "{{ready}} of {{count}} topic ready",
+    "readyCount_other": "{{ready}} of {{count}} topics ready",
+    "limit": {
+      "renewsAt": "The limit renews around {{time}}.",
+      "renewsOn": "The limit renews on {{day}} around {{time}}.",
+      "renewed": "The limit should have renewed by now: you can resume.",
+      "switchProvider": "Switch provider",
+      "aiSettings": "AI settings"
+    }
+  },
+  "research": {
+    "title": "What happened with web sources"
+  },
+  "examTodayAt": "at {{time}}",
+  "examWasToday": "It was today",
+  "examWasAgo_one": "It was {{count}} day ago",
+  "examWasAgo_other": "It was {{count}} days ago",
+  "examPastBody": "How did it go? A short review now and then keeps what you learned from fading; Aula keeps planning without a deadline.",
+  "keepReviewing": "Keep reviewing",
+  "addNextExam": "Add the next exam",
+  "learn": {
+    "writing": "Being written…",
+    "queued": "Queued",
+    "unwritten": "Not written",
+    "appendix": "Formula sheet and glossary",
+    "continueHere": "Continue here"
+  },
+  "overview": {
+    "gradeLine": "Between {{low}} and {{high}} · you’ve seen {{seen}} of the syllabus",
+    "gradeLineAll": "Between {{low}} and {{high}} · you’ve seen the whole syllabus",
+    "rangeTip": "Likely range: {{low}} to {{high}}"
+  },
+  "review": {
+    "today": "For today: {{list}} · about {{minutes}} min",
+    "cards_one": "{{count}} flashcard",
+    "cards_other": "{{count}} flashcards",
+    "mistakes_one": "{{count}} mistake",
+    "mistakes_other": "{{count}} mistakes",
+    "cardsOf_one": "{{fit}} of your {{count}} flashcard",
+    "cardsOf_other": "{{fit}} of your {{count}} flashcards",
+    "mistakesOf_one": "{{fit}} of your {{count}} mistake",
+    "mistakesOf_other": "{{fit}} of your {{count}} mistakes",
+    "practice_one": "{{count}} practice exercise",
+    "practice_other": "{{count}} practice exercises",
+    "start": "Start reviewing",
+    "nothing": "Nothing due today.",
+    "nothingNew_one": "Nothing due today. {{count}} new flashcard is ready whenever you like.",
+    "nothingNew_other": "Nothing due today. {{count}} new flashcards are ready whenever you like.",
+    "cardsTitle": "Flashcards",
+    "mistakesTitle": "Mistakes notebook",
+    "practiceTitle": "Practice by topic",
+    "decksDetail": "The bar is how firmly you remember each deck",
+    "reviewCards": "Review flashcards",
+    "mixed": "Mixed practice",
+    "right": "{{n}} of {{m}} right",
+    "showAll_one": "Show all {{count}}",
+    "showAll_other": "Show all {{count}}",
+    "showFewer": "Show fewer"
+  },
+  "exam": {
+    "take": "Take a mock exam",
+    "continue": "Continue the mock exam",
+    "line_one": "{{count}} question · {{minutes}} min · {{points}} points",
+    "line_other": "{{count}} questions · {{minutes}} min · {{points}} points",
+    "lineReal_one": "{{count}} question · {{minutes}} min · {{points}} points, with the real exam’s sections",
+    "lineReal_other": "{{count}} questions · {{minutes}} min · {{points}} points, with the real exam’s sections",
+    "past": "Your mock exams",
+    "none": "You haven’t taken a mock exam yet."
+  },
+  "materials": {
+    "add": "Add materials",
+    "dropHere": "Drop files to add them to this course"
+  },
+  "colophon": {
+    "title": "Build colophon",
+    "hybrid": "Hybrid",
+    "hybridHint": "Multiple models collaborated by role",
+    "viewRun": "View run log",
+    "refine": "Refine course",
+    "tokens": "{{total}} tokens",
+    "tokensCached": "{{total}} tokens ({{cached}} cached)",
+    "verified_one": "{{count}} verified",
+    "verified_other": "{{count}} verified",
+    "fixed_one": "{{count}} fixed",
+    "fixed_other": "{{count}} fixed",
+    "flagged_one": "{{count}} flagged",
+    "flagged_other": "{{count}} flagged",
+    "depth": {
+      "quick": "Quick build",
+      "standard": "Standard build",
+      "deep": "Deep build"
+    },
+    "roles": {
+      "gatherer": "Materials",
+      "reader": "Reading",
+      "planner": "Planning",
+      "author": "Lessons & practice",
+      "crossCutting": "Glossary & mock exam",
+      "verifier": "Verification",
+      "adjudicator": "Quality review",
+      "extender": "Refinements"
+    }
+  }
+}

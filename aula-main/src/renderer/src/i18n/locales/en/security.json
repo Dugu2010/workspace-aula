@@ -1,0 +1,22 @@
+{
+  "keychain": {
+    "title": "Aula can’t open the keychain",
+    "open": "See what’s going on",
+    "why": {
+      "decrypt": "Your system didn’t let Aula read your saved keys and sessions: maybe you clicked “Deny” on the keychain prompt, the keychain is locked or it hasn’t been unlocked yet.",
+      "corrupt": "The file where Aula keeps your keys and sessions looks damaged and can’t be read.",
+      "io": "Aula couldn’t read the file where it keeps your keys and sessions.",
+      "unavailable": "Your system isn’t letting Aula encrypt with the keychain right now, so it won’t save keys or sessions until it can.",
+      "platforms": "Your system didn’t let Aula open the keychain for your platform sessions: maybe you clicked “Deny” on the keychain prompt."
+    },
+    "safe": "Nothing has been lost: in the meantime Aula won’t save or remove keys or sessions, and the file stays untouched.",
+    "platformsPaused": "Your platform sessions are paused until you reopen Aula, so your system doesn’t erase them.",
+    "howRetry": "Click “Try again” and, if your system asks, let Aula use the keychain.",
+    "howRestart": "macOS only asks about the keychain when Aula opens. Click “Reopen Aula” and, when it asks for your Mac password for “Aula Safe Storage”, type it and choose “Always Allow”.",
+    "howReset": "“Start over” moves the file aside (it isn’t deleted) so you can paste your keys and sign in to your platforms again.",
+    "retry": "Try again",
+    "restart": "Reopen Aula",
+    "reset": "Start over",
+    "stillLocked": "Still can’t open it. Unlock your system keychain and try again."
+  }
+}

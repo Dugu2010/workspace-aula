@@ -1,0 +1,42 @@
+services:
+  - type: web
+    name: dsir-api
+    env: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: python -m app.migrate && python -m app.seed && python -m app.seed_curriculum && gunicorn app.main:app --workers 2 --worker-class uvicorn.workers.UvicornWorker --bind 0.0.0.0:$PORT --timeout 120
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: REDIS_URL
+        fromService:
+          name: dsir-redis
+          type: redis
+          property: connectionString
+      - key: JWT_SECRET
+        sync: false
+      - key: JWT_ALGORITHM
+        value: HS256
+      - key: CORS_ORIGINS
+        value: '["https://dsir.dpdns.org","https://dsir.dshost.dpdns.org","https://api.dshost.dpdns.org","https://dsir-umber.vercel.app","https://dsir.vercel.app","http://localhost:3000"]'
+      - key: ENVIRONMENT
+        value: production
+      - key: AI_DEFAULT_PROVIDER
+        value: nvidia
+      - key: AI_DEFAULT_MODEL
+        value: nvidia/llama-3.1-nemotron-70b-instruct
+      - key: AI_OPENAI_BASE_URL
+        value: https://integrate.api.nvidia.com/v1
+      # AI provider keys — set in the Render dashboard (sync: false).
+      # GEMINI_API_KEY is used as the automatic fallback when the NVIDIA
+      # provider is unavailable; OPENAI_API_KEY is required to actually use
+      # the NVIDIA/OpenAI-compatible endpoint configured above.
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+
+databases:
+  - name: dsir-redis
+    ipAllowList: []
+    plan: starter

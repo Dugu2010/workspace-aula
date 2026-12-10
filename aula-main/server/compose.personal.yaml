@@ -1,0 +1,4 @@
+# Usar con compose.yaml y un nombre de proyecto distinto (-p) para cada estudiante.
+services:
+  aula:
+    container_name: ${COMPOSE_PROJECT_NAME}-aula
